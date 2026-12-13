@@ -45,3 +45,11 @@ Record the commands you run and what each failure means.
 - Frontend command: `npm test --prefix octofit-tracker/frontend`
 - Backend build command: `npm run build --prefix octofit-tracker/backend`
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`
+
+Current Test Status and what to address:
+
+- Data contract: 4 of 5 tests fail because `User`, `Team`, `Activity`, and `Workout` Mongoose schemas lack required fields/defaults.
+- Seed contract: 1 of 5 data tests passes; the seed and idempotency test currently passes.
+- API contract: all 4 tests fail. Activity/team POSTs return placeholder 501 responses, leaderboard returns an empty list, and workout suggestions ignore the requested user and return an arbitrary first workout.
+- Frontend contract: all 15 tests fail because each page is a placeholder `CapabilityCard` pending implementation and fetches no capability data.
+- Builds: backend and frontend builds pass.
