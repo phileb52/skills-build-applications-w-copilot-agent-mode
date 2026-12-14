@@ -28,7 +28,7 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 ## Implementation decisions
 
-Presentation tier decision: Use React route components for the four capabilities, the shared `getJson` API client for requests, and accessible loading, success, empty, and error states without moving data access into the page shell.
+- Presentation tier decision: Use React route components for the four capabilities, the shared `getJson` API client for requests, and accessible loading, success, empty, and error states without moving data access into the page shell.
 - Logic tier decision: Keep Express routes thin and put validation, ObjectId/reference checks, scoring, ranking, and recommendation logic in explicit backend service functions.
 - Data tier decision: Enforce required Mongoose fields and reference types in the models, and preserve existing application data by using stable upserts and team-member reconciliation in seed logic.
 - Activity tracking approach: POST accepts `userId`, `teamId`, `type`, and `minutes`; validate both IDs and existing references before creating, then calculate points and set `occurredAt`.
